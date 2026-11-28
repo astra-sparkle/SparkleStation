@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Astra Sparkle"
+            }
+        ],
+        "Category": "System",
+        "Description": "",
+        "Icon": "preferences-system",
+        "Id": "com.astrasparkle.sparklestation",
+        "License": "GPL-3.0",
+        "Name": "Sparkle Station",
+        "Version": "0.0.1"
+    },
+    "Keywords": "System;Tray;StatusNotifier;",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
