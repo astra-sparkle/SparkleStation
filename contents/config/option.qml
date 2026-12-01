@@ -40,7 +40,7 @@ KCM.SimpleKCM {
     Component.onCompleted: {
         // 编译探针文件即可检测私有 Klipper 模块是否可用，无需实例化
         // Compiling the probe file detects whether the private Klipper module is available
-        const probe = Qt.createComponent(Qt.resolvedUrl("ClipboardProvider.qml"));
+        const probe = Qt.createComponent(Qt.resolvedUrl("../ui/ClipboardProvider.qml"));
         if (probe.status === Component.Error) {
             availabilityWarning.text = "Klipper clipboard integration is unavailable: " + probe.errorString();
             availabilityWarning.visible = true;
