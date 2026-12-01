@@ -1,3 +1,4 @@
+import "styles" as Styles
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
@@ -8,6 +9,25 @@ PlasmoidItem {
     id: root
 
     property var statusItems: []
+
+    signal statusItemActivated(var item)
+
+    // 缺失配置键时按 KConfigXT 默认值视为启用
+    // Treat a missing config key as enabled, matching the KConfigXT default
+    readonly property bool clipboardProviderEnabled: plasmoid.configuration.clipboardProvider !== false
+
+    // 仅在启用时加载，避免关闭后仍持有任何与剪贴板相关的对象
+    // Loaded only while enabled so nothing clipboard-related is kept alive after disabling
+    Loader {
+        id: clipboardProviderLoader
+
+        active: root.clipboardProviderEnabled
+        source: Qt.resolvedUrl("ClipboardProvider.qml")
+        visible: false
+
+        onStatusChanged: if (status === Loader.Error)
+            console.warn("Sparkle Station: Klipper clipboard provider unavailable")
+    }
 
     compactRepresentation: Item {
         implicitWidth: Kirigami.Units.iconSizes.small
@@ -45,8 +65,8 @@ PlasmoidItem {
                     id: iconGrid
 
                     anchors.fill: parent
-                    cellWidth: Kirigami.Units.gridUnit * 3
-                    cellHeight: Kirigami.Units.gridUnit * 3
+                    cellWidth: Math.round(Kirigami.Units.gridUnit * 4.5)
+                    cellHeight: Math.round(Kirigami.Units.gridUnit * 4.5)
                     model: root.statusItems
                     clip: true
 
@@ -56,11 +76,12 @@ PlasmoidItem {
                         width: iconGrid.cellWidth
                         height: iconGrid.cellHeight
 
-                        Kirigami.Icon {
-                            anchors.centerIn: parent
-                            width: Kirigami.Units.iconSizes.medium
-                            height: width
-                            source: modelData.icon
+                        Styles.CardView {
+                            anchors.fill: parent
+                            anchors.margins: Math.round(Kirigami.Units.smallSpacing / 2)
+                            iconSource: modelData ? modelData.icon : ""
+                            title: modelData ? (modelData.name || "") : ""
+                            onClicked: root.statusItemActivated(modelData)
                         }
                     }
                 }
